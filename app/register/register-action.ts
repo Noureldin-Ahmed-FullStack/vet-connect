@@ -39,17 +39,22 @@ export async function registerUser(
 
     // redirect("/dashboard");
 
-  } catch (error: any) {
+   } catch (error: any) {
+    var errorMessage = error?.response?.data || "Registration failed.";
     console.error("AXIOS ERROR:", error);
     console.error("AXIOS RESPONSE:", error?.response?.data);
     if (!error.response) {
       return { message: "Backend server is offline." };
     }
-
+    if (typeof errorMessage === "string") {
+      errorMessage = error?.response?.data;
+    } else if (typeof error?.response?.data === "object" && error?.response?.data !== null) {
+      errorMessage = Object.values(error?.response?.data)[0] as string;
+    }
     return {
-      message:
-        error.response?.data ||
-        "Registration failed.",
+      message: errorMessage || "Registration failed.",
     };
   }
+
+  redirect("/login?message=Registration successful");
 }

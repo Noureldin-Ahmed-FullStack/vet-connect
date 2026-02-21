@@ -11,8 +11,12 @@ import { motion } from "motion/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPaw } from "@fortawesome/free-solid-svg-icons";
 import { ThemeToggle } from "./Actions/ThemeToggle";
+import { useUser } from "./UserProvider";
 
 export function SidebarLayout() {
+
+  const user = useUser();
+
   const links = [
     {
       label: "Dashboard",
@@ -60,8 +64,8 @@ export function SidebarLayout() {
         <div>
           <SidebarLink
             link={{
-              label: "Ali Kassab",
-              href: "/register",
+              label: user.user ? user.user.name : "Login / Register",
+              href: user.user ? "/profile" : "/register",
               icon: (
                 <img
                   src="https://assets.aceternity.com/manu.png"

@@ -1,3 +1,4 @@
+import WelcomeHeader from "@/components/WelcomeHeader";
 import { faPaw } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
@@ -6,7 +7,7 @@ export default function Home() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-zinc-900">
       <main className="flex min-h-screen w-full flex-col items-center justify-center py-5 px-5 sm:px-16 bg-white dark:bg-zinc-900 @container sm:items-start transition-colors duration-300">
-        <h1 className="text-[#386D91] dark:text-zinc-300 text-[2rem] font-extrabold mb-5">Welcome, Ali Kassab! <FontAwesomeIcon icon={faPaw} className="rotate-12" size={"lg"}/></h1>
+        <WelcomeHeader />
         <div className="flex flex-col w-full items-center gap-6 text-center sm:items-start sm:text-left">
           <div className="grid grid-cols-1 @md:grid-cols-2 gap-4 w-full">
             <div className="w-full flex flex-col bg-[#DCEFFA] dark:bg-zinc-800 text-sky-950 dark:text-sky-50 font-bold text-md rounded-[2rem]">
@@ -135,7 +136,7 @@ export default function Home() {
                 <p>Reminders</p>
               </div>
             </div>
-            <div className="w-full flex flex-col col-span-2 sm:col-span-1 bg-blue-200/50 dark:bg-zinc-800 hover:bg-blue-300/60 dark:hover:bg-zinc-700 transition-colors duration-300 cursor-pointer text-sky-950 font-bold text-md dark:text-neutral-50 rounded-lg p-4 items-center gap-2 shadow-md">
+            <a href="/profile" className="w-full flex flex-col col-span-2 sm:col-span-1 bg-blue-200/50 dark:bg-zinc-800 hover:bg-blue-300/60 dark:hover:bg-zinc-700 transition-colors duration-300 cursor-pointer text-sky-950 font-bold text-md dark:text-neutral-50 rounded-lg p-4 items-center gap-2 shadow-md">
               <Image
                 className=""
                 src="/account.png"
@@ -147,7 +148,7 @@ export default function Home() {
               <div>
                 <p>Profile</p>
               </div>
-            </div>
+            </a>
           </div>
 
 
