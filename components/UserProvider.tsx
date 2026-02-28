@@ -2,15 +2,18 @@
 
 import { createContext, useContext, useState, useEffect } from "react";
 
-interface User {
-  id: string;
+export interface UserType {
+  id: number;
   name: string;
   email: string;
+  clinic: number | null;
+  created_at: string;
+  role: string;
 }
 
 interface UserContextValue {
-  user: User | null;
-  setUser: (user: User | null) => void;
+  user: UserType | null;
+  setUser: (user: UserType | null) => void;
 }
 
 const UserContext = createContext<UserContextValue | undefined>(undefined);
@@ -21,8 +24,8 @@ export const useUser = () => {
   return context;
 };
 
-export function UserProvider({ children, initialUser }: { children: React.ReactNode; initialUser: User | null }) {
-  const [user, setUser] = useState<User | null>(initialUser);
+export function UserProvider({ children, initialUser }: { children: React.ReactNode; initialUser: UserType | null }) {
+  const [user, setUser] = useState<UserType | null>(initialUser);
 
   // ⚡ Sync state with server-provided initialUser on redirect/hydration
   useEffect(() => {

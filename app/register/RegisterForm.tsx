@@ -8,14 +8,14 @@ const initialState = {
 
 export default function RegisterForm() {
   const [state, formAction] = useActionState(registerUser, initialState);
-    const [showAlert, setShowAlert] = useState(true); // local state to control alert visibility
+  const [showAlert, setShowAlert] = useState(true); // local state to control alert visibility
 
   const closeAlert = () => {
     setShowAlert(false); // hide the alert
   };
   return (
     <form action={formAction} className="mt-8 space-y-5">
-      {(state?.message && showAlert) && (
+      {state?.message && showAlert && (
         <div
           className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative"
           role="alert"
